@@ -83,5 +83,7 @@
         prometheus_node_exporter_support_files_result.changed | default(false)
         or prometheus_node_exporter_container_image_pull_result_ansible_module.changed | default(false)
         or prometheus_node_exporter_container_image_pull_result_command.changed | default(false)
+        or prometheus_node_exporter_network_creation_result_ansible_module.changed | default(false)
+        or prometheus_node_exporter_network_creation_result_command.changed | default(false)
         or prometheus_node_exporter_systemd_service_result.changed | default(false)
       }}
