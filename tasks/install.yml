@@ -76,6 +76,9 @@
     mode: "0644"
   register: prometheus_node_exporter_systemd_service_result
 
+- name: Determine whether Prometheus node exporter container is stale
+  ansible.builtin.include_tasks: "{{ role_path }}/tasks/util/determine_container_staleness.yml"
+
 - name: Determine whether Prometheus node exporter needs a restart
   ansible.builtin.set_fact:
     prometheus_node_exporter_restart_necessary: >-
@@ -86,4 +89,5 @@
         or prometheus_node_exporter_network_creation_result_ansible_module.changed | default(false)
         or prometheus_node_exporter_network_creation_result_command.changed | default(false)
         or prometheus_node_exporter_systemd_service_result.changed | default(false)
+        or prometheus_node_exporter_container_stale | bool
       }}
